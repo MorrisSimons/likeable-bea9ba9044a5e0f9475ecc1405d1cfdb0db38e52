@@ -67,7 +67,7 @@ const Navbar = ({ onCreateRepo, repoId, repoUrl, onRefreshPage }: NavbarProps) =
             width="32"
             height="32"
           />
-          <span className="brand-text">A Likeable Clone</span>
+          <span className="brand-text">A Incredible Clone</span>
         </a>
         <div className="navbar-actions">
           <SignedIn>

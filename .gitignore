@@ -1,4 +1,49 @@
 /projects
 .venv
 .env
+.cursor/projects
+.venv
+.env
 .cursor
+
+node_modules
+
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# VSCode settings
+.vscode/
+
+# MacOS system files
+.DS_Store
+
+# Log files
+*.log
+
+# Coverage reports
+htmlcov/
+.coverage
+.tox/
+.nox/
+
+# Test output
+.pytest_cache/
+
+# Local environment files
+.env.*
+.envrc
+
+# Yarn and npm logs
+yarn-error.log
+npm-debug.log

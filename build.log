@@ -1,0 +1,708 @@
+
+Found sandbox template s5gl8o3orw7byrndvhyd  <-> ./e2b.toml
+Found ./e2b.Dockerfile that will be used to build the sandbox template.
+Requested build for the sandbox template s5gl8o3orw7byrndvhyd 
+WARNING! Your password will be stored unencrypted in /home/morrissimons/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+
+Building docker image with the following command:
+docker build -f e2b.Dockerfile --pull --platform linux/amd64 -t docker.e2b.app/e2b/custom-envs/s5gl8o3orw7byrndvhyd:ca4540bf-41d7-41e9-a1ac-be0104fb77b0   .
+
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  1.003GB
+Step 1/35 : FROM e2bdev/code-interpreter:latest
+latest: Pulling from e2bdev/code-interpreter
+Digest: sha256:b219eed3b073596ef99c6bdc4edea0b6b6d65aa5ffddf8e49ff2d75ccc639c63
+Status: Image is up to date for e2bdev/code-interpreter:latest
+ ---> 21fda2fd96dd
+Step 2/35 : RUN apt-get update && apt-get install -y git
+ ---> Using cache
+ ---> 801d195b7aa9
+Step 3/35 : RUN npm install -g create-vite@latest tailwindcss @tailwindcss/vite
+ ---> Using cache
+ ---> 2cc92f09b473
+Step 4/35 : RUN npm install -g shadcn@latest
+ ---> Using cache
+ ---> b433379a0bcc
+Step 5/35 : RUN npm install -g @anthropic-ai/claude-code
+ ---> Using cache
+ ---> 765914972772
+Step 6/35 : RUN npm install -g class-variance-authority clsx tailwind-merge lucide-react tailwindcss-animate
+ ---> Using cache
+ ---> fd17dbc259f7
+Step 7/35 : WORKDIR /prebuilt-shadcn
+ ---> Using cache
+ ---> fda56b515135
+Step 8/35 : RUN npx create-vite@latest shadcn-template --template react-ts
+ ---> Using cache
+ ---> 58ae3c51000b
+Step 9/35 : WORKDIR /prebuilt-shadcn/shadcn-template
+ ---> Using cache
+ ---> cec29301daa0
+Step 10/35 : RUN npm i --silent
+ ---> Using cache
+ ---> 208e2c9672bd
+Step 11/35 : RUN npm i -D tailwindcss @tailwindcss/vite --silent
+ ---> Using cache
+ ---> 289e280117ed
+Step 12/35 : RUN echo 'module.exports = {' > tailwind.config.js &&     echo '  darkMode: ["class"],' >> tailwind.config.js &&     echo '  content: ["./src/**/*.{ts,tsx}"],' >> tailwind.config.js &&     echo '  theme: {' >> tailwind.config.js &&     echo '    extend: {' >> tailwind.config.js &&     echo '      colors: {' >> tailwind.config.js &&     echo '        border: "hsl(var(--border))",' >> tailwind.config.js &&     echo '        input: "hsl(var(--input))",' >> tailwind.config.js &&     echo '        ring: "hsl(var(--ring))",' >> tailwind.config.js &&     echo '        background: "hsl(var(--background))",' >> tailwind.config.js &&     echo '        foreground: "hsl(var(--foreground))",' >> tailwind.config.js &&     echo '        primary: { DEFAULT: "hsl(var(--primary))", foreground: "hsl(var(--primary-foreground))" },' >> tailwind.config.js &&     echo '        secondary: { DEFAULT: "hsl(var(--secondary))", foreground: "hsl(var(--secondary-foreground))" },' >> tailwind.config.js &&     echo '        destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },' >> tailwind.config.js &&     echo '        muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" },' >> tailwind.config.js &&     echo '        accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },' >> tailwind.config.js &&     echo '        popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },' >> tailwind.config.js &&     echo '        card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" }' >> tailwind.config.js &&     echo '      },' >> tailwind.config.js &&     echo '      borderRadius: { lg: "var(--radius)", md: "calc(var(--radius) - 2px)", sm: "calc(var(--radius) - 4px)" }' >> tailwind.config.js &&     echo '    }' >> tailwind.config.js &&     echo '  },' >> tailwind.config.js &&     echo '  plugins: [require("tailwindcss-animate")]' >> tailwind.config.js &&     echo '}' >> tailwind.config.js
+ ---> Using cache
+ ---> 8e2bd04283ce
+Step 13/35 : RUN echo '@import "tailwindcss";' > src/index.css &&     echo '' >> src/index.css &&     echo '@layer base {' >> src/index.css &&     echo '  :root {' >> src/index.css &&     echo '    --background: 0 0% 100%;' >> src/index.css &&     echo '    --foreground: 240 10% 3.9%;' >> src/index.css &&     echo '    --card: 0 0% 100%;' >> src/index.css &&     echo '    --card-foreground: 240 10% 3.9%;' >> src/index.css &&     echo '    --popover: 0 0% 100%;' >> src/index.css &&     echo '    --popover-foreground: 240 10% 3.9%;' >> src/index.css &&     echo '    --primary: 240 5.9% 10%;' >> src/index.css &&     echo '    --primary-foreground: 0 0% 98%;' >> src/index.css &&     echo '    --secondary: 240 4.8% 95.9%;' >> src/index.css &&     echo '    --secondary-foreground: 240 5.9% 10%;' >> src/index.css &&     echo '    --muted: 240 4.8% 95.9%;' >> src/index.css &&     echo '    --muted-foreground: 240 3.8% 46.1%;' >> src/index.css &&     echo '    --accent: 240 4.8% 95.9%;' >> src/index.css &&     echo '    --accent-foreground: 240 5.9% 10%;' >> src/index.css &&     echo '    --destructive: 0 84.2% 60.2%;' >> src/index.css &&     echo '    --destructive-foreground: 0 0% 98%;' >> src/index.css &&     echo '    --border: 240 5.9% 90%;' >> src/index.css &&     echo '    --input: 240 5.9% 90%;' >> src/index.css &&     echo '    --ring: 240 10% 3.9%;' >> src/index.css &&     echo '    --chart-1: 12 76% 61%;' >> src/index.css &&     echo '    --chart-2: 173 58% 39%;' >> src/index.css &&     echo '    --chart-3: 197 37% 24%;' >> src/index.css &&     echo '    --chart-4: 43 74% 66%;' >> src/index.css &&     echo '    --chart-5: 27 87% 67%;' >> src/index.css &&     echo '    --radius: 0.5rem;' >> src/index.css &&     echo '  }' >> src/index.css &&     echo '  .dark {' >> src/index.css &&     echo '    --background: 240 10% 3.9%;' >> src/index.css &&     echo '    --foreground: 0 0% 98%;' >> src/index.css &&     echo '    --card: 240 10% 3.9%;' >> src/index.css &&     echo '    --card-foreground: 0 0% 98%;' >> src/index.css &&     echo '    --popover: 240 10% 3.9%;' >> src/index.css &&     echo '    --popover-foreground: 0 0% 98%;' >> src/index.css &&     echo '    --primary: 0 0% 98%;' >> src/index.css &&     echo '    --primary-foreground: 240 5.9% 10%;' >> src/index.css &&     echo '    --secondary: 240 3.7% 15.9%;' >> src/index.css &&     echo '    --secondary-foreground: 0 0% 98%;' >> src/index.css &&     echo '    --muted: 240 3.7% 15.9%;' >> src/index.css &&     echo '    --muted-foreground: 240 5% 64.9%;' >> src/index.css &&     echo '    --accent: 240 3.7% 15.9%;' >> src/index.css &&     echo '    --accent-foreground: 0 0% 98%;' >> src/index.css &&     echo '    --destructive: 0 62.8% 30.6%;' >> src/index.css &&     echo '    --destructive-foreground: 0 0% 98%;' >> src/index.css &&     echo '    --border: 240 3.7% 15.9%;' >> src/index.css &&     echo '    --input: 240 3.7% 15.9%;' >> src/index.css &&     echo '    --ring: 240 4.9% 83.9%;' >> src/index.css &&     echo '    --chart-1: 220 70% 50%;' >> src/index.css &&     echo '    --chart-2: 160 60% 45%;' >> src/index.css &&     echo '    --chart-3: 30 80% 55%;' >> src/index.css &&     echo '    --chart-4: 280 65% 60%;' >> src/index.css &&     echo '    --chart-5: 340 75% 55%;' >> src/index.css &&     echo '  }' >> src/index.css &&     echo '}' >> src/index.css &&     echo '@layer base {' >> src/index.css &&     echo '  * { @apply border-border; }' >> src/index.css &&     echo '  body { @apply bg-background text-foreground; }' >> src/index.css &&     echo '}' >> src/index.css
+ ---> Using cache
+ ---> fd3d7e1ea79d
+Step 14/35 : RUN echo '{' > tsconfig.json &&     echo '  "files": [],' >> tsconfig.json &&     echo '  "references": [{"path": "./tsconfig.app.json"}, {"path": "./tsconfig.node.json"}],' >> tsconfig.json &&     echo '  "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["./src/*"] } }' >> tsconfig.json &&     echo '}' >> tsconfig.json
+ ---> Using cache
+ ---> 479ad97785f9
+Step 15/35 : RUN echo 'import path from "path"' > vite.config.ts &&     echo 'import react from "@vitejs/plugin-react"' >> vite.config.ts &&     echo 'import tailwindcss from "@tailwindcss/vite"' >> vite.config.ts &&     echo 'import { defineConfig } from "vite"' >> vite.config.ts &&     echo '' >> vite.config.ts &&     echo 'export default defineConfig({' >> vite.config.ts &&     echo '  plugins: [react(), tailwindcss()],' >> vite.config.ts &&     echo '  resolve: {' >> vite.config.ts &&     echo '    alias: {' >> vite.config.ts &&     echo '      "@": path.resolve(__dirname, "./src"),' >> vite.config.ts &&     echo '    },' >> vite.config.ts &&     echo '  },' >> vite.config.ts &&     echo '  server: {' >> vite.config.ts &&     echo '    host: true,' >> vite.config.ts &&     echo '    allowedHosts: true,' >> vite.config.ts &&     echo '  },' >> vite.config.ts &&     echo '})' >> vite.config.ts
+ ---> Using cache
+ ---> 944065231563
+Step 16/35 : RUN npm i class-variance-authority clsx tailwind-merge lucide-react --silent
+ ---> Using cache
+ ---> fb3a0afa441b
+Step 17/35 : RUN npm i -D tailwindcss-animate --silent
+ ---> Using cache
+ ---> ad1df165f1c6
+Step 18/35 : RUN npx shadcn@latest init --yes --defaults
+ ---> Using cache
+ ---> c114afd5d25f
+Step 19/35 : RUN npm i @radix-ui/react-icons embla-carousel-react recharts sonner date-fns zod react-hook-form @hookform/resolvers --silent
+ ---> Using cache
+ ---> 0c4c9540520a
+Step 20/35 : RUN npx shadcn@latest add accordion alert-dialog alert aspect-ratio avatar badge breadcrumb button calendar card carousel chart checkbox collapsible command context-menu dialog drawer dropdown-menu form hover-card input-otp input label menubar navigation-menu pagination popover progress radio-group resizable scroll-area select separator sheet sidebar skeleton slider sonner switch table tabs textarea toggle-group toggle tooltip --yes
+ ---> Using cache
+ ---> 098b82bbb5da
+Step 21/35 : RUN echo 'import { Button } from "@/components/ui/button"' > src/App.tsx &&     echo 'import { toast } from "sonner"' >> src/App.tsx &&     echo '' >> src/App.tsx &&     echo 'export default function App() {' >> src/App.tsx &&     echo '  return (' >> src/App.tsx &&     echo '    <div className="p-6 space-y-4">' >> src/App.tsx &&     echo '      <h1 className="text-2xl font-bold">All shadcn components pre-installed!</h1>' >> src/App.tsx &&     echo '      <Button onClick={() => toast("Hello! All components are ready")}>' >> src/App.tsx &&     echo '        Test Button' >> src/App.tsx &&     echo '      </Button>' >> src/App.tsx &&     echo '    </div>' >> src/App.tsx &&     echo '  )' >> src/App.tsx &&     echo '}' >> src/App.tsx
+ ---> Using cache
+ ---> 655292c0d53a
+Step 22/35 : WORKDIR /prebuilt-shadcn
+ ---> Using cache
+ ---> bf63dddf74e2
+Step 23/35 : RUN cp -r shadcn-template complete-template
+ ---> Using cache
+ ---> f505502a8286
+Step 24/35 : WORKDIR /prebuilt-shadcn/complete-template
+ ---> Using cache
+ ---> 4ccec21e7f5f
+Step 25/35 : RUN echo 'import path from "path"' > vite.config.ts &&     echo 'import react from "@vitejs/plugin-react"' >> vite.config.ts &&     echo 'import tailwindcss from "@tailwindcss/vite"' >> vite.config.ts &&     echo 'import { defineConfig } from "vite"' >> vite.config.ts &&     echo '' >> vite.config.ts &&     echo 'export default defineConfig({' >> vite.config.ts &&     echo '  plugins: [react(), tailwindcss()],' >> vite.config.ts &&     echo '  resolve: {' >> vite.config.ts &&     echo '    alias: {' >> vite.config.ts &&     echo '      "@": path.resolve(__dirname, "./src"),' >> vite.config.ts &&     echo '    },' >> vite.config.ts &&     echo '  },' >> vite.config.ts &&     echo '  server: {' >> vite.config.ts &&     echo '    host: true,' >> vite.config.ts &&     echo '    allowedHosts: true,' >> vite.config.ts &&     echo '  },' >> vite.config.ts &&     echo '})' >> vite.config.ts
+ ---> Using cache
+ ---> 4b7ee56510a9
+Step 26/35 : RUN echo 'import { Button } from "@/components/ui/button"' > src/App.tsx &&     echo 'import { toast } from "sonner"' >> src/App.tsx &&     echo '' >> src/App.tsx &&     echo 'export default function App() {' >> src/App.tsx &&     echo '  return (' >> src/App.tsx &&     echo '    <div className="p-6 space-y-4">' >> src/App.tsx &&     echo '      <h1 className="text-2xl font-bold">Hello World - All shadcn components ready!</h1>' >> src/App.tsx &&     echo '      <Button onClick={() => toast("Hello! All components are available")}>' >> src/App.tsx &&     echo '        Test Button' >> src/App.tsx &&     echo '      </Button>' >> src/App.tsx &&     echo '    </div>' >> src/App.tsx &&     echo '  )' >> src/App.tsx &&     echo '}' >> src/App.tsx
+ ---> Using cache
+ ---> a99a688dfad9
+Step 27/35 : RUN npm install --silent
+ ---> Using cache
+ ---> f72349c8cf56
+Step 28/35 : WORKDIR /home/user
+ ---> Using cache
+ ---> 9573e1fc0726
+Step 29/35 : RUN cp -r /prebuilt-shadcn/complete-template ./myapp
+ ---> Using cache
+ ---> 44d926776674
+Step 30/35 : WORKDIR /home/user/myapp
+ ---> Using cache
+ ---> dbec80bebf7e
+Step 31/35 : RUN sed -i 's/"name": "shadcn-template"/"name": "myapp"/' package.json
+ ---> Using cache
+ ---> 73b0ff2ef2e4
+Step 32/35 : RUN echo "Environment ready with ALL shadcn components! Run: npm run dev" > READY.txt
+ ---> Using cache
+ ---> 65061fb7c56c
+Step 33/35 : RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+ ---> Using cache
+ ---> 1d37947a62e6
+Step 34/35 : RUN npm cache clean --force
+ ---> Using cache
+ ---> 2182f9ac314c
+Step 35/35 : WORKDIR /
+ ---> Using cache
+ ---> 78a81b235d25
+Successfully built 78a81b235d25
+Successfully tagged docker.e2b.app/e2b/custom-envs/s5gl8o3orw7byrndvhyd:ca4540bf-41d7-41e9-a1ac-be0104fb77b0
+> Docker image built.
+
+Pushing docker image with the following command:
+docker push docker.e2b.app/e2b/custom-envs/s5gl8o3orw7byrndvhyd:ca4540bf-41d7-41e9-a1ac-be0104fb77b0
+
+The push refers to repository [docker.e2b.app/e2b/custom-envs/s5gl8o3orw7byrndvhyd]
+8e5148a1cc50: Preparing
+82cb5a07747e: Preparing
+3dcbd52e2ffc: Preparing
+f97f8d57f638: Preparing
+1a530aad7536: Preparing
+c365dfd888ed: Preparing
+9f3ede9ea42a: Preparing
+c880773ea4e6: Preparing
+e1d04a7a4b35: Preparing
+3b38179ff1b9: Preparing
+17806e089c4a: Preparing
+89130fce4f53: Preparing
+a14dad6887d2: Preparing
+22228e5715b2: Preparing
+af0555c60b7a: Preparing
+b8f0acf16e91: Preparing
+879ec3ea1829: Preparing
+31c447b41fe1: Preparing
+1b646b14951d: Preparing
+ab0563e2518c: Preparing
+d43f7bde21ef: Preparing
+8fdb8b874514: Preparing
+199ae5b8437c: Preparing
+ec2d08df4bb6: Preparing
+001dea7211af: Preparing
+89e37a3fe4e8: Preparing
+db727db90923: Preparing
+18c0ed908b52: Preparing
+f6c3e8fe8825: Preparing
+f48e44ec632b: Preparing
+fb7f8d31324e: Preparing
+98b052136036: Preparing
+bbef9db9f853: Preparing
+68809b2c0335: Preparing
+3e051f485a6b: Preparing
+c365dfd888ed: Waiting
+13639a743b70: Preparing
+9f3ede9ea42a: Waiting
+ee428f132bf0: Preparing
+87ca8fc17b0d: Preparing
+5fabac5d8234: Preparing
+3b38179ff1b9: Waiting
+e1d04a7a4b35: Waiting
+c880773ea4e6: Waiting
+189aaeda831d: Preparing
+f19d6188aa26: Preparing
+17806e089c4a: Waiting
+31c447b41fe1: Waiting
+99e85eaba3dd: Preparing
+54fad56d4fff: Preparing
+89130fce4f53: Waiting
+ec2d08df4bb6: Waiting
+5f70bf18a086: Preparing
+1b646b14951d: Waiting
+7ab79f396644: Preparing
+b8f0acf16e91: Waiting
+a14dad6887d2: Waiting
+21b33fbee405: Preparing
+879ec3ea1829: Waiting
+0a242e6a383c: Preparing
+22228e5715b2: Waiting
+86148bad7899: Preparing
+001dea7211af: Waiting
+8b9bf5b7926a: Preparing
+af0555c60b7a: Waiting
+d43f7bde21ef: Waiting
+5f70bf18a086: Preparing
+c85677d3be37: Preparing
+8fdb8b874514: Waiting
+88200132c58b: Preparing
+89e37a3fe4e8: Waiting
+199ae5b8437c: Waiting
+98b052136036: Waiting
+0013030cf155: Preparing
+db727db90923: Waiting
+20689181e505: Preparing
+bbef9db9f853: Waiting
+87ca8fc17b0d: Waiting
+e58b702f411a: Preparing
+648d28f530a9: Preparing
+18c0ed908b52: Waiting
+5fabac5d8234: Waiting
+7e6c9011f43a: Preparing
+68809b2c0335: Waiting
+8d5b4e325a51: Preparing
+189aaeda831d: Waiting
+a5bee6eea3ba: Preparing
+f6c3e8fe8825: Waiting
+3e051f485a6b: Waiting
+45330a5b1c3c: Preparing
+d47d2d755fc4: Preparing
+f669ce2634c5: Preparing
+f48e44ec632b: Waiting
+13639a743b70: Waiting
+b72242dc7fb0: Preparing
+fbb12b2180e7: Preparing
+ee428f132bf0: Waiting
+fb7f8d31324e: Waiting
+7aabebb55065: Preparing
+cb9eb84282d0: Preparing
+f19d6188aa26: Waiting
+0013030cf155: Waiting
+99e85eaba3dd: Waiting
+a5bee6eea3ba: Waiting
+20689181e505: Waiting
+b72242dc7fb0: Waiting
+fbb12b2180e7: Waiting
+54fad56d4fff: Waiting
+e58b702f411a: Waiting
+45330a5b1c3c: Waiting
+7aabebb55065: Waiting
+cb9eb84282d0: Waiting
+5f70bf18a086: Waiting
+648d28f530a9: Waiting
+d47d2d755fc4: Waiting
+f669ce2634c5: Waiting
+7ab79f396644: Waiting
+7e6c9011f43a: Waiting
+21b33fbee405: Waiting
+c85677d3be37: Waiting
+86148bad7899: Waiting
+0a242e6a383c: Waiting
+8b9bf5b7926a: Waiting
+88200132c58b: Waiting
+8e5148a1cc50: Layer already exists
+1a530aad7536: Layer already exists
+f97f8d57f638: Layer already exists
+82cb5a07747e: Layer already exists
+c365dfd888ed: Layer already exists
+9f3ede9ea42a: Layer already exists
+3dcbd52e2ffc: Layer already exists
+17806e089c4a: Layer already exists
+89130fce4f53: Layer already exists
+e1d04a7a4b35: Layer already exists
+c880773ea4e6: Layer already exists
+a14dad6887d2: Layer already exists
+22228e5715b2: Layer already exists
+b8f0acf16e91: Layer already exists
+3b38179ff1b9: Layer already exists
+879ec3ea1829: Layer already exists
+1b646b14951d: Layer already exists
+ab0563e2518c: Layer already exists
+31c447b41fe1: Layer already exists
+d43f7bde21ef: Layer already exists
+af0555c60b7a: Layer already exists
+ec2d08df4bb6: Layer already exists
+89e37a3fe4e8: Layer already exists
+db727db90923: Layer already exists
+18c0ed908b52: Layer already exists
+8fdb8b874514: Layer already exists
+199ae5b8437c: Layer already exists
+001dea7211af: Layer already exists
+fb7f8d31324e: Layer already exists
+98b052136036: Layer already exists
+bbef9db9f853: Layer already exists
+68809b2c0335: Layer already exists
+3e051f485a6b: Layer already exists
+f6c3e8fe8825: Layer already exists
+13639a743b70: Layer already exists
+f48e44ec632b: Layer already exists
+87ca8fc17b0d: Layer already exists
+ee428f132bf0: Layer already exists
+5fabac5d8234: Layer already exists
+189aaeda831d: Layer already exists
+f19d6188aa26: Layer already exists
+54fad56d4fff: Layer already exists
+99e85eaba3dd: Layer already exists
+5f70bf18a086: Layer already exists
+7ab79f396644: Layer already exists
+21b33fbee405: Layer already exists
+0a242e6a383c: Layer already exists
+86148bad7899: Layer already exists
+8b9bf5b7926a: Layer already exists
+c85677d3be37: Layer already exists
+88200132c58b: Layer already exists
+20689181e505: Layer already exists
+0013030cf155: Layer already exists
+e58b702f411a: Layer already exists
+648d28f530a9: Layer already exists
+7e6c9011f43a: Layer already exists
+a5bee6eea3ba: Layer already exists
+8d5b4e325a51: Layer already exists
+45330a5b1c3c: Layer already exists
+d47d2d755fc4: Layer already exists
+f669ce2634c5: Layer already exists
+b72242dc7fb0: Layer already exists
+7aabebb55065: Layer already exists
+cb9eb84282d0: Layer already exists
+fbb12b2180e7: Layer already exists
+ca4540bf-41d7-41e9-a1ac-be0104fb77b0: digest: sha256:c5725c11ab14b42a342c288beb9522656cd6a0e242bad204534f428e4dd3601f size: 14145
+> Docker image pushed.
+
+Triggering build...
+> Triggered build for the sandbox template s5gl8o3orw7byrndvhyd with build ID: ca4540bf-41d7-41e9-a1ac-be0104fb77b0
+Waiting for build to finish...
+
+[2025-09-08T01:00:30Z] Building template s5gl8o3orw7byrndvhyd/ca4540bf-41d7-41e9-a1ac-be0104fb77b0
+[2025-09-08T01:00:30Z] [base] FROM us-west1-docker.pkg.dev/e2b-foxtrot/custom-environments/s5gl8o3orw7byrndvhyd:ca4540bf-41d7-41e9-a1ac-be0104fb77b0 [bef0e8d83ecde9f2df6b0596e644aa05c08b1e4d562eac78f28dfa49ceb20ca9]
+[2025-09-08T01:00:30Z] Requesting Docker Image
+[2025-09-08T01:00:30Z] Base Docker image size: 1.8 GB
+[2025-09-08T01:00:30Z] Setting up system files
+[2025-09-08T01:00:30Z] Creating file system and pulling Docker image
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:80b7316254b3093eb3c7ac44bb6c34bde013f27947c1ed8d8afe456b957ebfdb 49 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:36e4db86de6eba33869491caa7946b80dd71c255f1940e96a9f755cc2b1f3829 26 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:8ea45766c6449310ca2fc621a7e00bedb4b9b803a7fbfe2607efce6d2e07e435 68 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:3cb1455cf185ce395d378e9a520710caec9909f11d6f9c69d28d3f73c50f2d23 236 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:d6860c23e7a14920ca4ba8be771631e79f075fe0435d14b1a7d8c7446c8399ab 6.1 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:a7e5551156e8c33e1aa2d52a6c24c5e3de13061e7d34bd530afa26e7544f8c38 26 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:50a889d5be7bf6ebb3a632571e50c63ba41c0509fc67ad161adfe14e71d38561 249 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:a7771297000a0ef2ea7cd38f7a63696afdf189656818edf6689a2266d456224d 160 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:c3dac937b20a51427dec5d86ad4f0061597490f0d132a4de6b51b6e405965cd2 57 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:3f947ec94d0ad36aef6d95059a1cd98a3c6d1494e666bd8c19db9d1415458a4f 582 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:26cf5af67c427321f76c820e7caa8e5acc1e8b1432592a2313b56fae413141e0 474 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:8a9f4a20f586e2d8b5b802ec58706ba64339803293b1278266654043c8f0846e 15 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:138c82c97789d04e5848a13fa076aa0e9b891ef571ac2a8050d43a36e392afdd 11 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:30bce6e14808db5c71ff0376f0ebb40e2bbcfcda1ae163e195b3c4131d5abba5 38 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:47b7e1ff1c6f0f32812433163cc76d40cdb0c740c7a3c649c079d56129514629 78 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:63f4e405e1adb3f63265849187cc3cc361525d2e2b02fcabe9cfedc6593681ea 51 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:35989265665e6161057c4b9f4944e9cb7de0dee694478045dc6e44ac2300402b 7.2 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:ea09464ddabe34e38ddfc8f81471bf6b73a6cee0b2ac46e525f20230e7900af0 369 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:2b1cc1b1db935ae0011b136d7d9e376733af90bcb6b97ecec0264b637c879d57 668 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:eab4039a1d516f39bf9990082dc2450a66184389cae2965860e9ce3b67018fd6 611 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:64d00e63988ccf99b010c302d5d409da9d1eb0c9f3ee1cdf57a1a867a78ce044 4.0 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:e6328ad1b79d3951de1cf8078400f7b6cf5198175f27a353926987e7b4ce2288 249 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:48f30353c6b7aa276fd64421abc6fadfff151c37d6a57f33219ac26200ceba82 18 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:c09d2883d4783032649101ba993acca9ad06ce40ddead912b27033e17c3c7d51 8.7 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:de1a67760094ad81014a1ff3ad944df2825d6b49950962f4b18e77fa193b5f4e 223 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:92c00e337bbd5091dbd76743aac67e9ef4c0324553ecd785c4c3878ba23e8557 586 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:4fdb55608756dffecf1dad6c282e7cd5c14f3b6d404a6a39ec1e6a2710635f9f 579 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:b25d37ba036b6ac96ef628554b82c94e5fa04bbf29e87e31b70764dcfaec25dd 1.0 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:2509a5633fec16c4c52103c88859dec5c2d66cded03228e26c29507e85ab4360 151 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:53f05b0ea67050992d87acbcd36e9f7871d4a5c3c6e163dd035029126a0ad13c 8.4 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:f051aaead1c3eab5b61bd8cedb4e81163411a92d18396a0b589a49747dbd3856 169 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:5e4e9f85fd6a462badcf5cd8dd1be271233a7ef5bf1acce041a270cc544b63ef 1.3 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:e0a83c5850796dc4de031610afb4a8d17bec2bcab90535fb52de0c455d91b6ea 146 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:d836daca8014d41e3c6c21138ee326125e922df79765daf345c67a9db5c77d9a 158 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:825a7b74f3b11ad71c061f7cd7a89212bc37b1d828a02c8e3b85fc996361da80 10 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:9f4e6052ff2f87b6d8bef36620e41ca96819741f154ff680c54077cffb587c97 42 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:9cc3be47b17e6ed1c11f0695c7342cce3498f0e250ba3e2124671d2fe81fdcf2 42 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:f73b33c3c9c05dde30e849973dcb779f729d39550749514f918943173ee36a92 41 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:ca598271776cde204a6192d8343fcc242b5ca7f9343351ec746489fcab8e5d49 87 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:a3d8d7c01d689474e8f1a088654ec2f1269b64b335248b698fa07da79f168380 8.8 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:4137259dd305476474ed898e70430e3c6aee132d9c53509bd77ec3c3273126de 105 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:119ca7243991412e79c5c98abf5b974ab92af31275132e25237d42626d255c0b 59 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:83620cd1eeefb74dbd7b8879ceb606e1e9f49de26681665596741603cc3b3899 51 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:baa8c38070cce5017d4981715fcdced83af26b5ffd9f8a8f7122d6fee29c7e9b 7.8 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:0655dc52ea46c76d43f7b1296ecb34bb733683800f003dd63a4dd57e297db522 541 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:527496f0c84f82a9d74a14067c5c15186a4c090048644e9880d29a6e1f2f5e9e 636 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:88af91e5a9463c8bc73dbdaf5ab644f4805bbcfd12192a24246407f43aa65b79 287 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:038548df0926223e9f50e2302f25fb555bb23e1e9412b6641bd0ac9f08aca4cc 372 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:fbf4a269c93a0f70b249e5bfa4e935a79fe0ef384ce23a1c1f2f24e185a3d28d 13 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:31c27e81036ee2a272f8c9bef98f45b84af7e7a76fd11c3322b4f65a3f828927 67 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:9f47d773718067041fb7bed2af9a1c6902ecbe7c881743b8aad9a09ecbb57e4b 15 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:60ca137c7bef067eb9b2f9cf9570ea1ebac8464b05a1b51ef9ae18d980ebfe73 24 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:eccd2e0ea96daf0a44957d63cebf8e63bd900285137ec65724bcfa57077c0111 15 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:0d6960c7b7d4c3e89b1212fabedb677477c228e164d345c2779d276e35fd390f 420 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:082912251a8d51427d7a0ef60083d74c2387868e151248d3c92b01c60e3de348 47 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:c4135d15ec84466943622d4daaf49273484c8866637fc24dcc3c046878bac197 378 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:66db970edf922797d2eea3cd06efdcc20698544416fb9ead9dbd8cd9213155ba 424 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:fface0a6211898a7951fea83a664b35a8c1801e91a9e5fe1a85f1fba22f6d90e 90 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:a5d9247f554f1eeab83fff3855af25e4d118f0c39123d1f6be6d1d341fbb3e26 115 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:8ae85075c541aeffe209087d27c46af059f29713af81bcfcce3492016175d958 47 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:fc227d34770abbcf7ce55fb14e80c7a1cdbb778afb1d0438507b5ed6bc11e7a1 944 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:a3d29b0536212d6ea34f2c8940d26fba34fdbad52239872159478f3d885df1e4 234 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:cdeecee792c5baf77d918dbdc9ddc402f471886215efd0a786347c1d1917c058 2.1 kB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:0c6f6de5feff95bd808928d204960d397b59eeb3b6d76850aa3b61f5b098cc9f 609 B
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:44ab3fd9d9df59a9e85810388292112ffe611b9ca7fe99daf8fef167584cc191 10 MB
+[2025-09-08T01:00:31Z] Uncompressing layer sha256:8c4b1b28875140ed3abacaf16ad0d696f6bef912f52d2148f261a23e3349465b 168 B
+[2025-09-08T01:00:36Z] ...
+[2025-09-08T01:00:41Z] ...
+[2025-09-08T01:00:46Z] ...
+[2025-09-08T01:00:51Z] ...
+[2025-09-08T01:00:56Z] ...
+[2025-09-08T01:01:01Z] ...
+[2025-09-08T01:01:06Z] ...
+[2025-09-08T01:01:11Z] ...
+[2025-09-08T01:01:16Z] ...
+[2025-09-08T01:01:21Z] ...
+[2025-09-08T01:01:26Z] ...
+[2025-09-08T01:01:31Z] ...
+[2025-09-08T01:01:32Z] Layers extracted
+[2025-09-08T01:01:32Z] Root filesystem structure: bin, boot, dev, etc, home, ijava-1.3.0.zip, install.py, java, lib, lib64, media, mnt, opt, prebuilt-shadcn, proc, requirements.txt, root, run, sbin, srv, sys, tmp, usr, var
+[2025-09-08T01:01:37Z] ...
+[2025-09-08T01:01:42Z] ...
+[2025-09-08T01:01:47Z] ...
+[2025-09-08T01:01:52Z] ...
+[2025-09-08T01:01:57Z] ...
+[2025-09-08T01:02:02Z] ...
+[2025-09-08T01:02:07Z] ...
+[2025-09-08T01:02:12Z] ...
+[2025-09-08T01:02:17Z] ...
+[2025-09-08T01:02:22Z] ...
+[2025-09-08T01:02:27Z] ...
+[2025-09-08T01:02:32Z] ...
+[2025-09-08T01:02:37Z] ...
+[2025-09-08T01:02:42Z] ...
+[2025-09-08T01:02:47Z] ...
+[2025-09-08T01:02:52Z] ...
+[2025-09-08T01:02:57Z] ...
+[2025-09-08T01:03:02Z] ...
+[2025-09-08T01:03:07Z] ...
+[2025-09-08T01:03:12Z] ...
+[2025-09-08T01:03:17Z] ...
+[2025-09-08T01:03:22Z] ...
+[2025-09-08T01:03:27Z] ...
+[2025-09-08T01:03:32Z] ...
+[2025-09-08T01:03:37Z] ...
+[2025-09-08T01:03:42Z] ...
+[2025-09-08T01:03:47Z] ...
+[2025-09-08T01:03:52Z] ...
+[2025-09-08T01:03:57Z] ...
+[2025-09-08T01:04:02Z] ...
+[2025-09-08T01:04:07Z] ...
+[2025-09-08T01:04:12Z] ...
+[2025-09-08T01:04:17Z] ...
+[2025-09-08T01:04:22Z] ...
+[2025-09-08T01:04:27Z] ...
+[2025-09-08T01:04:32Z] ...
+[2025-09-08T01:04:37Z] ...
+[2025-09-08T01:04:42Z] ...
+[2025-09-08T01:04:47Z] ...
+[2025-09-08T01:04:52Z] ...
+[2025-09-08T01:04:57Z] ...
+[2025-09-08T01:05:02Z] ...
+[2025-09-08T01:05:07Z] ...
+[2025-09-08T01:05:12Z] ...
+[2025-09-08T01:05:17Z] ...
+[2025-09-08T01:05:22Z] ...
+[2025-09-08T01:05:27Z] ...
+[2025-09-08T01:05:32Z] ...
+[2025-09-08T01:05:37Z] ...
+[2025-09-08T01:05:42Z] ...
+[2025-09-08T01:05:47Z] ...
+[2025-09-08T01:05:52Z] ...
+[2025-09-08T01:05:57Z] ...
+[2025-09-08T01:06:02Z] ...
+[2025-09-08T01:06:07Z] Filesystem cleanup
+[2025-09-08T01:06:08Z] Provisioning sandbox template
+[2025-09-08T01:06:08Z] Starting provisioning script
+[2025-09-08T01:06:08Z] Making configuration immutable
+[2025-09-08T01:06:08Z] Checking presence of the following packages: systemd systemd-sysv openssh-server sudo chrony linuxptp socat curl
+[2025-09-08T01:06:08Z] Package systemd is missing, will install it.
+[2025-09-08T01:06:08Z] Package systemd-sysv is missing, will install it.
+[2025-09-08T01:06:08Z] Package openssh-server is missing, will install it.
+[2025-09-08T01:06:08Z] Package chrony is missing, will install it.
+[2025-09-08T01:06:08Z] Package linuxptp is missing, will install it.
+[2025-09-08T01:06:08Z] Package socat is missing, will install it.
+[2025-09-08T01:06:08Z] Missing packages detected, installing: systemd systemd-sysv openssh-server chrony linuxptp socat
+[2025-09-08T01:06:08Z] Hit:1 http://deb.debian.org/debian trixie InRelease
+[2025-09-08T01:06:09Z] Hit:2 https://deb.nodesource.com/node_20.x nodistro InRelease
+[2025-09-08T01:06:09Z] Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+[2025-09-08T01:06:09Z] Hit:4 http://deb.debian.org/debian-security trixie-security InRelease
+[2025-09-08T01:06:10Z] Reading package lists...
+[2025-09-08T01:06:10Z] W: https://deb.nodesource.com/node_20.x/dists/nodistro/InRelease: Policy will reject signature within a year, see --audit for details
+[2025-09-08T01:06:13Z] ...
+[2025-09-08T01:06:13Z] Preconfiguring packages ...
+[2025-09-08T01:06:13Z] Selecting previously unselected package libsystemd-shared:amd64.
+[2025-09-08T01:06:14Z] (Reading database ... 34865 files and directories currently installed.)
+[2025-09-08T01:06:14Z] Preparing to unpack .../libsystemd-shared_257.8-1~deb13u1_amd64.deb ...
+[2025-09-08T01:06:14Z] Unpacking libsystemd-shared:amd64 (257.8-1~deb13u1) ...
+[2025-09-08T01:06:14Z] Preparing to unpack .../libsystemd0_257.8-1~deb13u1_amd64.deb ...
+[2025-09-08T01:06:14Z] Unpacking libsystemd0:amd64 (257.8-1~deb13u1) over (257.7-1) ...
+[2025-09-08T01:06:14Z] Setting up libsystemd0:amd64 (257.8-1~deb13u1) ...
+[2025-09-08T01:06:14Z] Setting up libsystemd-shared:amd64 (257.8-1~deb13u1) ...
+[2025-09-08T01:06:14Z] Selecting previously unselected package systemd.
+[2025-09-08T01:06:14Z] (Reading database ... 34873 files and directories currently installed.)
+[2025-09-08T01:06:14Z] Preparing to unpack .../systemd_257.8-1~deb13u1_amd64.deb ...
+[2025-09-08T01:06:14Z] Unpacking systemd (257.8-1~deb13u1) ...
+[2025-09-08T01:06:14Z] Setting up systemd (257.8-1~deb13u1) ...
+[2025-09-08T01:06:14Z] Created symlink '/etc/systemd/system/getty.target.wants/getty@tty1.service' → '/usr/lib/systemd/system/getty@.service'.
+[2025-09-08T01:06:14Z] Created symlink '/etc/systemd/system/multi-user.target.wants/remote-fs.target' → '/usr/lib/systemd/system/remote-fs.target'.
+[2025-09-08T01:06:14Z] Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pstore.service' → '/usr/lib/systemd/system/systemd-pstore.service'.
+[2025-09-08T01:06:14Z] Initializing machine ID from random generator.
+[2025-09-08T01:06:14Z] Creating group 'systemd-journal' with GID 999.
+[2025-09-08T01:06:14Z] Creating group 'systemd-network' with GID 998.
+[2025-09-08T01:06:14Z] Creating user 'systemd-network' (systemd Network Management) with UID 998 and GID 998.
+[2025-09-08T01:06:14Z] /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+[2025-09-08T01:06:14Z] Selecting previously unselected package systemd-sysv.
+[2025-09-08T01:06:14Z] (Reading database ... 35799 files and directories currently installed.)
+[2025-09-08T01:06:14Z] Preparing to unpack .../00-systemd-sysv_257.8-1~deb13u1_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking systemd-sysv (257.8-1~deb13u1) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package libbpf1:amd64.
+[2025-09-08T01:06:15Z] Preparing to unpack .../01-libbpf1_1%3a1.5.0-3_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking libbpf1:amd64 (1:1.5.0-3) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package libmnl0:amd64.
+[2025-09-08T01:06:15Z] Preparing to unpack .../02-libmnl0_1.0.5-3_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking libmnl0:amd64 (1.0.5-3) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package libxtables12:amd64.
+[2025-09-08T01:06:15Z] Preparing to unpack .../03-libxtables12_1.8.11-2_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking libxtables12:amd64 (1.8.11-2) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package libcap2-bin.
+[2025-09-08T01:06:15Z] Preparing to unpack .../04-libcap2-bin_1%3a2.75-10+b1_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking libcap2-bin (1:2.75-10+b1) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package iproute2.
+[2025-09-08T01:06:15Z] Preparing to unpack .../05-iproute2_6.15.0-1_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking iproute2 (6.15.0-1) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package chrony.
+[2025-09-08T01:06:15Z] Preparing to unpack .../06-chrony_4.6.1-3_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking chrony (4.6.1-3) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package openssh-sftp-server.
+[2025-09-08T01:06:15Z] Preparing to unpack .../07-openssh-sftp-server_1%3a10.0p1-7_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking openssh-sftp-server (1:10.0p1-7) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package runit-helper.
+[2025-09-08T01:06:15Z] Preparing to unpack .../08-runit-helper_2.16.4_all.deb ...
+[2025-09-08T01:06:15Z] Unpacking runit-helper (2.16.4) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package libwrap0:amd64.
+[2025-09-08T01:06:15Z] Preparing to unpack .../09-libwrap0_7.6.q-36_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking libwrap0:amd64 (7.6.q-36) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package libwtmpdb0:amd64.
+[2025-09-08T01:06:15Z] Preparing to unpack .../10-libwtmpdb0_0.73.0-3_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking libwtmpdb0:amd64 (0.73.0-3) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package openssh-server.
+[2025-09-08T01:06:15Z] Preparing to unpack .../11-openssh-server_1%3a10.0p1-7_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking openssh-server (1:10.0p1-7) ...
+[2025-09-08T01:06:15Z] Preparing to unpack .../12-libudev1_257.8-1~deb13u1_amd64.deb ...
+[2025-09-08T01:06:15Z] Unpacking libudev1:amd64 (257.8-1~deb13u1) over (257.7-1) ...
+[2025-09-08T01:06:15Z] Setting up libudev1:amd64 (257.8-1~deb13u1) ...
+[2025-09-08T01:06:15Z] Selecting previously unselected package linuxptp.
+[2025-09-08T01:06:16Z] (Reading database ... 36177 files and directories currently installed.)
+[2025-09-08T01:06:16Z] Preparing to unpack .../linuxptp_4.2-1_amd64.deb ...
+[2025-09-08T01:06:16Z] Unpacking linuxptp (4.2-1) ...
+[2025-09-08T01:06:16Z] Selecting previously unselected package socat.
+[2025-09-08T01:06:16Z] Preparing to unpack .../socat_1.8.0.3-1_amd64.deb ...
+[2025-09-08T01:06:16Z] Unpacking socat (1.8.0.3-1) ...
+[2025-09-08T01:06:16Z] Setting up runit-helper (2.16.4) ...
+[2025-09-08T01:06:16Z] Setting up openssh-sftp-server (1:10.0p1-7) ...
+[2025-09-08T01:06:16Z] Setting up systemd-sysv (257.8-1~deb13u1) ...
+[2025-09-08T01:06:16Z] Setting up libcap2-bin (1:2.75-10+b1) ...
+[2025-09-08T01:06:16Z] Setting up libwrap0:amd64 (7.6.q-36) ...
+[2025-09-08T01:06:16Z] Setting up socat (1.8.0.3-1) ...
+[2025-09-08T01:06:16Z] Setting up libmnl0:amd64 (1.0.5-3) ...
+[2025-09-08T01:06:16Z] Setting up libxtables12:amd64 (1.8.11-2) ...
+[2025-09-08T01:06:16Z] Setting up libwtmpdb0:amd64 (0.73.0-3) ...
+[2025-09-08T01:06:16Z] Setting up libbpf1:amd64 (1:1.5.0-3) ...
+[2025-09-08T01:06:16Z] Setting up linuxptp (4.2-1) ...
+[2025-09-08T01:06:16Z] Setting up openssh-server (1:10.0p1-7) ...
+[2025-09-08T01:06:16Z] Creating config file /etc/ssh/sshd_config with new version
+[2025-09-08T01:06:17Z] Creating SSH2 RSA key; this may take some time ...
+[2025-09-08T01:06:17Z] 3072 SHA256:sfsj7AjAYgIt2oTP8xV6zY1ErjWxjxUwt0v5rIZRfRA root@instance (RSA)
+[2025-09-08T01:06:17Z] Creating SSH2 ECDSA key; this may take some time ...
+[2025-09-08T01:06:17Z] 256 SHA256:rxbH1QyczwybjYAlZTmZVVfE50cK3cX2vhbXy4hcDZs root@instance (ECDSA)
+[2025-09-08T01:06:17Z] Creating SSH2 ED25519 key; this may take some time ...
+[2025-09-08T01:06:17Z] 256 SHA256:2SKQMIYmdVpHHMdTv+TzwJs70ukyr8S6gQrSZUBC7y8 root@instance (ED25519)
+[2025-09-08T01:06:17Z] Creating user 'sshd' (sshd user) with UID 997 and GID 65534.
+[2025-09-08T01:06:17Z] runit: ssh: start action denied by policy-rc.d
+[2025-09-08T01:06:17Z] invoke-rc.d: could not determine current runlevel
+[2025-09-08T01:06:17Z] invoke-rc.d: policy-rc.d denied execution of start.
+[2025-09-08T01:06:17Z] Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
+[2025-09-08T01:06:17Z] Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
+[2025-09-08T01:06:17Z] Created symlink '/etc/systemd/system/ssh.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+[2025-09-08T01:06:17Z] Created symlink '/etc/systemd/system/sshd.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+[2025-09-08T01:06:17Z] Created symlink '/etc/systemd/system/sshd@.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+[2025-09-08T01:06:17Z] Created symlink '/etc/systemd/system/ssh.socket.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+[2025-09-08T01:06:17Z] Setting up iproute2 (6.15.0-1) ...
+[2025-09-08T01:06:18Z] Setting up chrony (4.6.1-3) ...
+[2025-09-08T01:06:18Z] ...
+[2025-09-08T01:06:18Z] Creating config file /etc/chrony/chrony.conf with new version
+[2025-09-08T01:06:18Z] Creating config file /etc/chrony/chrony.keys with new version
+[2025-09-08T01:06:19Z] invoke-rc.d: could not determine current runlevel
+[2025-09-08T01:06:19Z] invoke-rc.d: policy-rc.d denied execution of start.
+[2025-09-08T01:06:19Z] Created symlink '/etc/systemd/system/chronyd.service' → '/usr/lib/systemd/system/chrony.service'.
+[2025-09-08T01:06:19Z] Processing triggers for shared-mime-info (2.4-5+b2) ...
+[2025-09-08T01:06:20Z] Processing triggers for procps (2:4.0.4-9) ...
+[2025-09-08T01:06:20Z] procps: Applying updated sysctl configuration
+[2025-09-08T01:06:20Z] Processing triggers for libc-bin (2.41-12) ...
+[2025-09-08T01:06:21Z] Setting up shell
+[2025-09-08T01:06:21Z] Use .bashrc and .profile
+[2025-09-08T01:06:21Z] Remove root password
+[2025-09-08T01:06:21Z] passwd: password changed.
+[2025-09-08T01:06:21Z] Setting up chrony
+[2025-09-08T01:06:21Z] Setting up SSH
+[2025-09-08T01:06:21Z] Configuring swap to 128 MiB
+[2025-09-08T01:06:21Z] Setting up swapspace version 1, size = 128 MiB (134213632 bytes)
+[2025-09-08T01:06:21Z] no label, UUID=32121015-4015-4949-8dbd-b6f49c399ba6
+[2025-09-08T01:06:21Z] Increasing inotify watch limit
+[2025-09-08T01:06:21Z] fs.inotify.max_user_watches=65536
+[2025-09-08T01:06:21Z] Don't wait for ttyS0 (serial console kernel logs)
+[2025-09-08T01:06:21Z] Created symlink '/etc/systemd/system/serial-getty@ttyS0.service' → '/dev/null'.
+[2025-09-08T01:06:21Z] Disable network online wait
+[2025-09-08T01:06:21Z] Created symlink '/etc/systemd/system/systemd-networkd-wait-online.service' → '/dev/null'.
+[2025-09-08T01:06:21Z] Linking systemd to init
+[2025-09-08T01:06:21Z] Unlocking immutable configuration
+[2025-09-08T01:06:21Z] Finished provisioning script
+[2025-09-08T01:06:23Z] ...
+[2025-09-08T01:06:23Z] Sandbox template provisioned
+[2025-09-08T01:06:26Z] Creating base sandbox template layer
+[2025-09-08T01:06:29Z] Saving layer: 5306dc9a-7c18-4025-8db5-4c88d192772d
+[2025-09-08T01:06:34Z] ...
+[2025-09-08T01:06:39Z] ...
+[2025-09-08T01:06:44Z] ...
+[2025-09-08T01:06:49Z] ...
+[2025-09-08T01:06:54Z] ...
+[2025-09-08T01:06:54Z] [finalize] Finalizing template build [aac91cf903e3d7eaa27b81f6e792ada720f2eaecd1fde41a8f5025a0fca19176]
+[2025-09-08T01:06:58Z] [config] [stdout]: Starting configuration script
+[2025-09-08T01:06:58Z] [config] [stdout]: Enable swap
+[2025-09-08T01:06:58Z] [config] [stdout]: Create default user 'user' (if doesn't exist yet)
+[2025-09-08T01:06:58Z] [config] [stdout]: warn: The home directory `/home/user' already exists.  Not touching this directory.
+[2025-09-08T01:06:58Z] [config] [stdout]: warn: Warning: The home directory `/home/user' does not belong to the user you are currently creating.
+[2025-09-08T01:06:58Z] [config] [stdout]: usermod: no changes
+[2025-09-08T01:06:58Z] [config] [stdout]: Copy skeleton files to /home/user
+[2025-09-08T01:06:58Z] [config] [stdout]: Add sudo to 'user' with no password
+[2025-09-08T01:06:58Z] [config] [stdout]: passwd: password changed.
+[2025-09-08T01:06:58Z] [config] [stdout]: Give 'user' ownership to /home/user
+[2025-09-08T01:06:59Z] [config] [stdout]: Give 777 permission to /usr/local
+[2025-09-08T01:07:03Z] [config] [stdout]: Create /code directory
+[2025-09-08T01:07:03Z] [config] [stdout]: Give 777 permission to /code
+[2025-09-08T01:07:03Z] [config] [stdout]: Finished configuration script
+[2025-09-08T01:07:03Z] Running start command
+[2025-09-08T01:07:03Z] Waiting for template to be ready
+[2025-09-08T01:07:03Z] [ready cmd]: sleep 20
+[2025-09-08T01:07:03Z] [start] [stdout]: Starting Code Interpreter server...
+[2025-09-08T01:07:03Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:03Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:04Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:04Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:05Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:05Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:05Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:06Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:06Z] [start] [stdout]: Waiting for Jupyter Server to start...
+[2025-09-08T01:07:08Z] [start] [stderr]: INFO:     Started server process [631]
+[2025-09-08T01:07:08Z] [start] [stderr]: INFO:     Waiting for application startup.
+[2025-09-08T01:07:08Z] [start] [stdout]: DEBUG:httpx:load_ssl_context verify=True cert=None trust_env=True http2=False
+[2025-09-08T01:07:08Z] [start] [stdout]: DEBUG:httpx:load_verify_locations cafile='/root/.server/.venv/lib/python3.12/site-packages/certifi/cacert.pem'
+[2025-09-08T01:07:08Z] [start] [stdout]: DEBUG:httpcore.connection:connect_tcp.started host='localhost' port=8888 local_address=None timeout=5.0 socket_options=None
+[2025-09-08T01:07:08Z] [start] [stdout]: DEBUG:httpcore.connection:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7f4a961fd160>
+[2025-09-08T01:07:09Z] [start] [stdout]: INFO:httpx:HTTP Request: POST http://localhost:8888/api/sessions "HTTP/1.1 201 Created"
+[2025-09-08T01:07:09Z] [start] [stdout]: DEBUG:messaging:WebSocket connecting to ws://localhost:8888/api/kernels/3030372a-4115-45ce-a990-a9a21d694d4b/channels
+[2025-09-08T01:07:13Z] [start] [stdout]: INFO:messaging:WebSocket connected to ws://localhost:8888/api/kernels/3030372a-4115-45ce-a990-a9a21d694d4b/channels
+[2025-09-08T01:07:13Z] [start] [stdout]: DEBUG:messaging:Execution 90acd68f-82ec-4536-bdf6-59cafaefe139 started execution
+[2025-09-08T01:07:13Z] [start] [stdout]: DEBUG:messaging:Execution 90acd68f-82ec-4536-bdf6-59cafaefe139 received stdout: /home/user
+[2025-09-08T01:07:13Z] [start] [stdout]: DEBUG:messaging:Execution 90acd68f-82ec-4536-bdf6-59cafaefe139 finished execution
+[2025-09-08T01:07:13Z] [start] [stdout]: INFO:httpx:HTTP Request: POST http://localhost:8888/api/sessions "HTTP/1.1 201 Created"
+[2025-09-08T01:07:13Z] [start] [stdout]: DEBUG:messaging:WebSocket connecting to ws://localhost:8888/api/kernels/acf4cab6-c5b2-4021-ab7f-3b12e957f408/channels
+[2025-09-08T01:07:15Z] [start] [stdout]: INFO:messaging:WebSocket connected to ws://localhost:8888/api/kernels/acf4cab6-c5b2-4021-ab7f-3b12e957f408/channels
+[2025-09-08T01:07:15Z] [start] [stderr]: INFO:     Application startup complete.
+[2025-09-08T01:07:15Z] [start] [stderr]: INFO:     Uvicorn running on http://0.0.0.0:49999 (Press CTRL+C to quit)
+[2025-09-08T01:07:15Z] Saved: 5306dc9a-7c18-4025-8db5-4c88d192772d
+[2025-09-08T01:07:20Z] ...
+[2025-09-08T01:07:23Z] Template is ready
+[2025-09-08T01:07:23Z] Saving layer: ca4540bf-41d7-41e9-a1ac-be0104fb77b0
+[2025-09-08T01:07:28Z] ...
+[2025-09-08T01:07:30Z] Saved: ca4540bf-41d7-41e9-a1ac-be0104fb77b0
+[2025-09-08T01:07:30Z] Build finished, took 7m0s
+
+✅ Building sandbox template s5gl8o3orw7byrndvhyd finished.
+
+┌────────────────────────────────────────────────────────────┐
+│                                                            │
+│  You can now use the template to create custom sandboxes.  │
+│  Learn more on https://e2b.dev/docs                        │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+ ───────────────────────── Python SDK ──────────────────────────
+                                                                
+   from e2b import Sandbox, AsyncSandbox                        
+                                                                
+   # Create sync sandbox                                        
+   sandbox = Sandbox("s5gl8o3orw7byrndvhyd")                    
+                                                                
+   # Create async sandbox                                       
+   sandbox = await AsyncSandbox.create("s5gl8o3orw7byrndvhyd")  
+ 
+ ──────────────────────────── JS SDK ────────────────────────────
+                                                                 
+   import { Sandbox } from 'e2b'                                 
+                                                                 
+   // Create sandbox                                             
+   const sandbox = await Sandbox.create('s5gl8o3orw7byrndvhyd')  
+                                                                 
+ ────────────────────────────────────────────────────────────────
+

@@ -4,11 +4,18 @@ A clone of Lovable that generates and iterates full stack apps from text prompts
 
 
 ## Features
-- ✅ Claude Code integration with Lovable system prompts
-- ✅ Code generation following quality standards
-- ✅ React + TypeScript + Tailwind CSS stack
-- ✅ Responsive design patterns
-- ✅ Project organization and documentation
+
+## Screenshots
+
+Below are some screenshots from the project:
+
+![Screenshot 1](assets/Screenshot%20from%202025-09-09%2010-56-52.png)
+![Screenshot 2](assets/Screenshot%20from%202025-09-09%2011-06-07.png)
+![Screenshot 3](assets/Screenshot%20from%202025-09-09%2010-57-04.png)
+![Screenshot 4](assets/Screenshot%20from%202025-09-09%2010-57-28.png)
+![Screenshot 5](assets/Screenshot%20from%202025-09-09%2010-59-32.png)
+![Screenshot 6](assets/Screenshot%20from%202025-09-09%2010-59-53.png)
+
 
 ## TODO:
 - [x] Agent builder
@@ -32,7 +39,6 @@ A clone of Lovable that generates and iterates full stack apps from text prompts
     - [ ] make creat repo and view it possible on github.
 
 - [ ] Online code editor with something like code mirror.
-
 
 
 - [ ] Deploy to a hosting provider
@@ -76,4 +82,5 @@ A clone of Lovable that generates and iterates full stack apps from text prompts
 - [ ] Tools (copy lovables tools)
 - [ ] Handle questions
 - [ ] right workflow
+
 
